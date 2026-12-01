@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>ERG in Arizona and Oregon Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a client answer, read by the owner of a collection agency
+   IDEA a results-page ruler: each search drawn as 30 slots, ERG's slot marked
+   PICTURE the position grid: 8 searches x 30 organic slots, plus map-pack position
+   COLOUR white, black, signal red for ERG, one grey; night near-black
+   TYPE Archivo wide 800 for heads and numerals, Archivo for text
+   LAYOUT title + answer across the top, grid full width beneath; phone stacks rows */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f1f1f1);--mute:light-dark(#5e5e5e,#a7a7a7);--rule:light-dark(#dedede,#2c2c2c);--slot:light-dark(#efefef,#1c1c1c);--red:light-dark(#e4002b,#ff4a5f);--soft:light-dark(#fbe6ea,#3a1219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;max-width:22ch}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(22px,2.6vw,28px);line-height:1.1;letter-spacing:-.01em;margin:0 0 12px}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.top{border-top:6px solid var(--ink)}
+.lede{font-size:clamp(17px,1.6vw,19px);max-width:72ch}
+.meta{color:var(--mute);font-size:14px;margin-top:8px}
+.grid{margin-top:28px;border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 92px 92px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.row.head{font-size:13px;color:var(--mute);padding:8px 0}
+.q b{display:block;font-size:15px}
+.q span{font-size:13px;color:var(--mute)}
+.slots{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px}
+.slots i{height:22px;background:var(--slot);border-radius:2px}
+.slots i.t10{background:light-dark(#d4d4d4,#2e2e2e)}
+.slots i.erg{background:var(--red)}
+.num{font-stretch:112%;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num.none{color:var(--mute);font-weight:500;font-size:15px}
+.num.hit{color:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 40px}
+.reason{border-top:1px solid var(--ink);padding-top:14px}
+.reason .n{font-stretch:112%;font-weight:800;font-size:15px;color:var(--red);display:block;margin-bottom:4px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.fig{border-top:3px solid var(--rule);padding-top:6px}
+.fig.erg{border-color:var(--red)}
+.fig b{font-stretch:112%;font-size:24px;font-weight:800;display:block;font-variant-numeric:tabular-nums}
+.fig span{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.r{white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.me td{background:var(--soft);font-weight:600}
+ol.do{padding-left:20px;margin:0}
+ol.do li{margin-bottom:14px;max-width:72ch}
+ol.do li b{display:block}
+.note{font-size:14px;color:var(--mute);max-width:80ch}
+ol.do a,.wrap p a{color:inherit;text-decoration-color:var(--red);text-underline-offset:2px}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr) 70px 70px}.row .slots{grid-column:1/-1;grid-row:2}.row.head .sl{display:none}.num{font-size:18px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<section class="band top"><div class="wrap">
+<h1>Why ERG doesn't show for "collection agency" in Arizona and Oregon, and what we changed</h1>
+<p class="lede">Those searches are mostly answered for consumers who are being collected from, and the agencies that do show are national firms with ten times ERG's links plus a page for every state. In Oregon, ERG also has no office, so Google won't put it in the map results there. On the searches property managers make, ERG already ranks on page one or two in both states.</p>
+<p class="meta">Live Google results pulled 1 December 2026 as if searching from central Phoenix and central Portland, top 30 results plus the map listings. A real person's results shift with their exact location and history.</p>
+
+<div class="grid" id="grid"></div>
+<div class="legend"><span><i style="background:var(--red)"></i>ERG</span><span><i style="background:light-dark(#d4d4d4,#2e2e2e)"></i>first page (1 to 10)</span><span><i style="background:var(--slot)"></i>results 11 to 30</span></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Four reasons, in order of size</h2>
+<div class="cols">
+<div class="reason"><span class="n">1. Google treats these as consumer searches</span>
+<p>For "debt collection agency" in Phoenix, 8 of the first 10 results are consumer and government pages: the CFPB (twice), Equifax, Credit Karma, the US Chamber, Money.com and two state regulators. Only two agencies make the first page, Kaplan and IC System. Most people typing these words are being collected from, not hiring an agency, so Google answers them.</p></div>
+<div class="reason"><span class="n">2. The agencies that do show are national and much bigger online</span>
+<p>Kaplan and IC System rank everywhere because thousands of sites link to them and they publish a page per state ("Arizona Collection Agency", "Oregon Collection Agency"). Domain authority is a 0 to 100 score of how much of the web vouches for a site.</p>
+<div class="figs"><div class="fig erg"><b>7</b><span>ERG authority, 246 linking sites</span></div><div class="fig"><b>43</b><span>Kaplan, 2,654 linking sites</span></div><div class="fig"><b>30</b><span>IC System, 1,576 linking sites</span></div></div></div>
+<div class="reason"><span class="n">3. Map results go by distance and reviews</span>
+<p>In Phoenix, ERG's Business Profile shows 8th for "debt collection agency" and 16th for "collection agency", from a searcher in central Phoenix; it ranks higher near Mesa. Its 3.7 stars from 78 reviews sit below the leaders at 4.9 to 5.0. In Portland, all 20 map results are Portland and Vancouver offices: without an Oregon address ERG can't appear there.</p></div>
+<div class="reason"><span class="n">4. There was no Oregon page, and the Arizona page said "rent"</span>
+<p>ERG had an Arizona and a Texas service page, but nothing for Oregon or Utah, and almost nothing on the site linked to the state pages. For "collection agency oregon" ERG's only result was a blog comparison post at 15. The Arizona page was built around "rent collection agency", so it wasn't competing for "collection agency arizona". This is the one we could fix straight away, and we have.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Phoenix map results for "debt collection agency"</h2>
+<p>The first 10 of 20 listings, searched from central Phoenix. Ratings and review counts as Google shows them.</p>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>Agency</th><th>City</th><th>Rating</th><th>Reviews</th></tr></thead>
+<tbody id="maps"></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>What we've done</h2>
+<ol class="do">
+<li><b>New Oregon and Utah service pages.</b>Same format as the Arizona and Texas pages, written for property managers in each state: <a href="https://ergroupllc.com/oregon-collection-agency">Oregon collection agency</a> (licensing, the one-year limit to sue, Portland rules) and <a href="https://ergroupllc.com/utah-collection-agency">Utah collection agency</a>. This is what puts ERG in the running for "collection agency oregon".</li>
+<li><b>The Arizona page now leads with "Arizona collection agency".</b>The <a href="https://ergroupllc.com/arizona-rent-collection-agency">Arizona page</a>'s title and main heading say "Arizona Collection Agency for Rent and Property Managers", so it competes for the state search as well as the rent one.</li>
+<li><b>Every page on the site now links to all four state pages.</b>A "Service areas" list in the footer of all 114 pages. Before this, only one page linked to them, which told Google they weren't important.</li>
+<li><b>Five new guides that feed the state pages.</b>Each targets a search near the ones you tried and links back to its state page:
+<a href="https://ergroupllc.com/blog/how-to-check-collection-agency-license">how to check a collection agency's license</a> (Arizona, Oregon, Texas, Utah),
+<a href="https://ergroupllc.com/blog/collection-agency-vs-collection-attorney-arizona">collection agency vs collection attorney in Arizona</a>,
+<a href="https://ergroupllc.com/blog/collecting-unpaid-rent-in-scottsdale">Scottsdale</a>,
+<a href="https://ergroupllc.com/blog/collecting-unpaid-rent-in-beaverton-hillsboro">Beaverton and Hillsboro</a> and
+<a href="https://ergroupllc.com/blog/collecting-unpaid-rent-in-bend">Bend</a>.</li>
+</ol>
+
+<h2 style="margin-top:36px">What we need from ERG</h2>
+<ol class="do">
+<li><b>Ask property-manager clients for Google reviews.</b>Ratings drive map position, and a steady flow of client reviews is how ERG moves from 3.7 toward the 4.9 leaders. We've written a short request email for you to send; it needs ERG's Google review link. Never offer anything in exchange, and reply calmly to every negative review.</li>
+<li><b>Directory listings.</b>Yelp, the Arizona Commerce Authority directory, the CLLA and ACA International member lists and the BBB all rank on these searches. Some need a login or membership on ERG's side; we'll send the list with what each one needs.</li>
+<li><b>No virtual office in Oregon.</b>Google suspends Business Profiles that use an address without staff on site, and a suspension would take the Arizona listing down too. The Oregon page and links are the safe route.</li>
+</ol>
+
+<h2 style="margin-top:36px">How we'll measure it</h2>
+<p>New pages usually take four to eight weeks to settle in Google. We'll re-run these same searches from Phoenix and Portland in January and compare against the grid above. The searches that matter most are the ones buyers make: "property management collection agency" and "apartment collection agency", where ERG is already 12th in Phoenix and 16th in Portland. Bare "collection agency" traffic is mostly people being collected from.</p>
+<p class="note" style="margin-top:20px">Method: Google results via serper.dev for each city, three pages per search; authority and link counts from Ubersuggest. Map results come from Google Maps for the same searches and city.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>LinkedIn: who actually replies</h2>
+<p>From Linked Helper's records of every invite sent since July (3,108 people). The same messages went to every group; only the job titles changed. The overall reply rate fell from 2.3% to 1.6% after late October, when most invites moved to accounting titles.</p>
+<div class="scroll"><table>
+<thead><tr><th>Who</th><th>Invited</th><th>Accepted</th><th>Replied</th><th>Real conversations</th></tr></thead>
+<tbody>
+<tr class="me"><td>Asset managers (Sep to Oct)</td><td class="r">391</td><td class="r">15.6%</td><td class="r">2.8%</td><td>About 4: two deck requests, a small test offered, "what makes you different?"</td></tr>
+<tr class="me"><td>Regional managers, directors, RVPs</td><td class="r">366</td><td class="r">20.2%</td><td class="r">2.7%</td><td>About 3: questions on the split and the industry standard, an offer to pass ERG along</td></tr>
+<tr><td>Accountants and controllers (from late Oct)</td><td class="r">586</td><td class="r">10.9%</td><td class="r">1.7%</td><td>About 1. Mostly "we don't need this" or "not the right person"</td></tr>
+<tr><td>Owners and executives (Jul to Sep)</td><td class="r">1,036</td><td class="r">8.0%</td><td class="r">1.5%</td><td>None. Mostly "not at this time"</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:12px">"Real conversations" means a reply that asks about pricing or terms, asks for materials, or offers a test or referral. November invites are newer and their follow-up messages are still going out, so a few more replies will come in.</p>
+
+<h3 style="margin-top:24px">Next steps</h3>
+<ol class="do">
+<li><b>Stop inviting accountants and controllers.</b>Put all volume into regional managers, directors and RVPs, and asset managers. This week's 200 invites are already mostly regionals.</li>
+<li><b>Ask for something small.</b>Most replies say they already have a vendor or an in-house team. Instead of asking whether they need an agency, offer to work a small batch of old, written-off balances on contingency, so there's nothing to lose and a result to compare.</li>
+<li><b>Follow up the open threads this week.</b>Portico, AMP and Savoy on the regional side, and the asset managers who took the deck.</li>
+<li><b>Add a second touch.</b>When a regional accepts, follow up by email or phone from the sales tracker, not just LinkedIn messages.</li>
+</ol>
+</div></section>
+
+<script>{
+const rows=[
+ {c:"Phoenix",q:"debt collection agency",o:null,m:"8"},
+ {c:"Phoenix",q:"collection agency",o:null,m:"16"},
+ {c:"Phoenix",q:"collection agency arizona",o:null,m:"not checked"},
+ {c:"Phoenix",q:"property management collection agency",o:12,m:"not checked"},
+ {c:"Portland",q:"debt collection agency",o:null,m:"not in 20"},
+ {c:"Portland",q:"collection agency",o:null,m:"not in 20"},
+ {c:"Portland",q:"collection agency oregon",o:15,m:"not checked"},
+ {c:"Portland",q:"property management collection agency",o:16,m:"not checked"}];
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const cell=(v,isPos)=>{if(v===null)return '<span class="num none">not in 30</span>';const n=String(v);return /^\d+$/.test(n)?`<span class="num hit">${n}</span>`:`<span class="num none">${esc(n)}</span>`};
+let h='<div class="row head"><div>Search, from</div><div class="sl">Top 30 Google results</div><div>Google</div><div>Maps</div></div>';
+h+=rows.map(r=>{let s='';for(let i=1;i<=30;i++)s+=`<i class="${r.o===i?'erg':(i<=10?'t10':'')}"></i>`;
+ return `<div class="row"><div class="q"><b>${esc(r.q)}</b><span>${esc(r.c)}</span></div><div class="slots" aria-label="ERG position ${r.o??'none'}">${s}</div><div>${cell(r.o)}</div><div>${cell(r.m)}</div></div>`}).join('');
+document.getElementById('grid').innerHTML=h;
+const maps=[[1,"Paid In Full, Inc.","",4.3,72],[2,"Kinum, Inc.","",4.9,148],[3,"Arizona Commercial Collections Agency","Gilbert",4.9,31],[4,"Mesa Revenue Partners","Mesa",5.0,84],[5,"RSI Enterprises","Glendale",3.7,156],[6,"Action Recovery","Phoenix",4.2,5],[7,"US Collections West","Phoenix",2.2,126],[8,"Elite Recovery Group LLC","Mesa",3.7,78],[9,"Thunderbird Collection Specialists","Scottsdale",1.5,67],[10,"EPA USA Inc","Phoenix",null,null]];
+document.getElementById('maps').innerHTML=maps.map(m=>`<tr class="${m[1].startsWith('Elite')?'me':''}"><td class="r">${m[0]}</td><td>${esc(m[1])}</td><td>${esc(m[2]||'not shown')}</td><td class="r">${m[3]===null?'none':m[3].toFixed(1)}</td><td class="r">${m[4]===null?'0':m[4]}</td></tr>`).join('');
+}</script>
+
+</body>
+</html>
