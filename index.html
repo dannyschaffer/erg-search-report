@@ -64,7 +64,12 @@ ol.do li b{display:block}
 .trend .bar{height:18px;background:var(--slot);border-radius:2px;position:relative}
 .trend .bar i{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:2px}
 .trend .v{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
-table.paid td:first-child{min-width:170px}
+.paid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin:16px 0 4px;max-width:980px}
+.opt{border-top:3px solid var(--red);padding-top:12px}
+.opt h4{font-size:17px;margin:0 0 6px}
+.opt .cost{font-stretch:112%;font-weight:800;font-size:26px;line-height:1.1;margin:0 0 4px}
+.opt .sub{font-size:14px;color:var(--mute);margin:0 0 10px}
+.opt .link{font-size:14px;margin-top:8px}
 ul.todo{list-style:none;padding:0;margin:0}
 ul.todo li{position:relative;padding:0 0 12px 28px;max-width:72ch}
 ul.todo li::before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border:2px solid var(--ink);border-radius:3px}
@@ -169,12 +174,21 @@ Reply "approved" or send changes, and we'll post it, or you can post it from the
 
 <h3 style="margin-top:24px">To do: needs ERG's decision (paid)</h3>
 <p>We only recommend paying where AI answers or Google already send people. Two options pass that test.</p>
-<div class="scroll"><table class="paid">
-<thead><tr><th>Option</th><th>Cost</th><th>Evidence it's worth it</th></tr></thead>
-<tbody>
-<tr><td><b>Arizona Multihousing Association, Industry Partner</b><br><a href="https://www.azmultihousing.org/membership-information">Membership page</a></td><td class="r">$426 a year</td><td>ChatGPT cited another collection agency's <a href="https://www.azmultihousing.org/industry-partner-directory/national-credit-systems-inc">AMA Industry Partner directory listing</a> in 5 answers across 3 runs (15 Oct, 10 Nov, 26 Nov), on "best collection agency for property managers in Arizona" and similar questions. ERG would get the same kind of listing. It also puts ERG in front of Arizona apartment operators directly.</td></tr>
-<tr><td><b>BBB Accreditation</b><br><a href="https://www.bbb.org/get-accredited">BBB accreditation</a></td><td class="r">Quoted by business size; small businesses typically pay about $500 to $1,500 a year. Exact quote from the Arizona BBB on 602-264-1727</td><td>BBB pages were cited 20 times across ChatGPT, Gemini and Perplexity, and 6 of those were lists of <i>accredited</i> collection agencies, which only accredited businesses appear on, including Arizona and Oregon lists. BBB category pages also rank on 3 of the 4 Portland searches above. ERG's profile is already B+, not accredited.</td></tr>
-</tbody></table></div>
+<div class="paid">
+<div class="opt">
+<h4>Arizona Multihousing Association, Industry Partner</h4>
+<p class="cost">$426 a year</p>
+<p>ChatGPT cited another collection agency's <a href="https://www.azmultihousing.org/industry-partner-directory/national-credit-systems-inc">AMA Industry Partner directory listing</a> in 5 answers across 3 runs (15 Oct, 10 Nov, 26 Nov), on "best collection agency for property managers in Arizona" and similar questions. ERG would get the same kind of listing, and it puts ERG in front of Arizona apartment operators directly.</p>
+<p class="link"><a href="https://www.azmultihousing.org/membership-information">AMA membership page</a></p>
+</div>
+<div class="opt">
+<h4>BBB Accreditation</h4>
+<p class="cost">About $500 to $1,500 a year</p>
+<p class="sub">Priced by business size. Exact quote from the Arizona BBB on 602-264-1727.</p>
+<p>BBB pages were cited 20 times across ChatGPT, Gemini and Perplexity, and 6 of those were lists of <i>accredited</i> collection agencies, which only accredited businesses appear on, including Arizona and Oregon lists. BBB category pages also rank on 3 of the 4 Portland searches above. ERG's profile is B+ but not accredited.</p>
+<p class="link"><a href="https://www.bbb.org/get-accredited">BBB accreditation</a></p>
+</div>
+</div>
 <p class="note" style="margin-top:12px">Not recommended for now: the Texas apartment associations and ACA International (no AI answer or search result we tracked cites them), and CLLA (its list is for certified commercial agencies and ranks only 14th and 21st). We'll revisit if the January checks show them.</p>
 </div></section>
 
