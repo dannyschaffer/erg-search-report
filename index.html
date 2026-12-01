@@ -59,6 +59,17 @@ ol.do{padding-left:20px;margin:0}
 ol.do li{margin-bottom:14px;max-width:72ch}
 ol.do li b{display:block}
 .quote{display:block;margin:10px 0;padding:10px 14px;border-left:3px solid var(--red);background:var(--soft);font-style:normal}
+.trend{display:grid;gap:8px;margin:18px 0 8px;max-width:640px}
+.trend .tr{display:grid;grid-template-columns:90px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:14px}
+.trend .bar{height:18px;background:var(--slot);border-radius:2px;position:relative}
+.trend .bar i{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:2px}
+.trend .v{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+ul.todo{list-style:none;padding:0;margin:0}
+ul.todo li{position:relative;padding:0 0 12px 28px;max-width:72ch}
+ul.todo li::before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border:2px solid var(--ink);border-radius:3px}
+ul.todo li.done{color:var(--mute)}
+ul.todo li.done::before{background:var(--red);border-color:var(--red)}
+ul.todo li b{display:block;color:var(--ink)}
 .note{font-size:14px;color:var(--mute);max-width:80ch}
 ol.do a,.wrap p a{color:inherit;text-decoration-color:var(--red);text-underline-offset:2px}
 @media(max-width:760px){.row{grid-template-columns:minmax(0,1fr) 70px 70px}.row .slots{grid-column:1/-1;grid-row:2}.row.head .sl{display:none}.num{font-size:18px}}
@@ -131,6 +142,40 @@ Reply "approved" or send changes, and we'll post it, or you can post it from the
 </div></section>
 
 <section class="band"><div class="wrap">
+<h2>AI answers: the GEO plan and where it stands</h2>
+<p>Since October we've tracked whether ChatGPT, Gemini and Perplexity name ERG when someone asks for the best collection agency for property managers. We run the same questions roughly every two weeks. ERG is now named in more than a third of answers, up from about one in seven. Arizona and Texas questions are strong; the generic "property management collection agency" question still doesn't name ERG.</p>
+<div class="trend" id="trend"></div>
+<p class="note">Answers that named ERG, out of all answers, per run. Source: MentionScout.</p>
+
+<h3 style="margin-top:28px">Done</h3>
+<ul class="todo">
+<li class="done">Tracking set up: the same questions across ChatGPT, Gemini and Perplexity, re-run regularly</li>
+<li class="done">"Best collection agencies for property managers" guides for Arizona, Texas, Oregon and Utah. AI answers cite this kind of page most often</li>
+<li class="done">Rental Debt Recovery Statistics page, a citable data page</li>
+<li class="done">Oregon and Utah service pages, and the Arizona page retitled</li>
+<li class="done">Google Business Profile main number switched to the sales line. ChatGPT had been giving property managers the collections number</li>
+</ul>
+
+<h3 style="margin-top:24px">To do: ours</h3>
+<ul class="todo">
+<li><b>Debt Collection Index.</b>It lists every agency with an active Texas collector bond, and ChatGPT cited its Texas list five times. ERG's bond is now on file, so we'll send them the record to be added.</li>
+<li><b>Real Estate Bench and GoodFirms.</b>Free vendor profiles that Perplexity and Google cite on these questions.</li>
+<li><b>iPropertyManagement.</b>Ask to be added to its rent collection agencies guide.</li>
+<li><b>Pitch the statistics page</b> to 10 to 15 multifamily trade writers, after refreshing its figures. One trade link is worth more than several new posts.</li>
+<li><b>One press release</b> on a wire service, built around the statistics page.</li>
+<li><b>Re-run the AI questions in late December</b> and add the result to the chart above.</li>
+</ul>
+
+<h3 style="margin-top:24px">To do: needs ERG's decision</h3>
+<ul class="todo">
+<li><b>Arizona Multihousing Association</b> supplier membership (paid). ChatGPT cited another agency's listing in its directory on Arizona answers.</li>
+<li><b>One Texas apartment association</b>, Houston or Dallas (paid). The Texas equivalent.</li>
+<li><b>ACA International or CLLA</b> membership (paid). Both directories show up on the "collection agency" searches above.</li>
+<li><b>BBB listing correction</b> (free), listed under "What we need from ERG".</li>
+</ul>
+</div></section>
+
+<section class="band"><div class="wrap">
 <h2>LinkedIn: who actually replies</h2>
 <p>From Linked Helper's records of every invite sent since July (3,108 people). The same messages went to every group; only the job titles changed. The overall reply rate fell from 2.3% to 1.6% after late October, when most invites moved to accounting titles.</p>
 <div class="scroll"><table>
@@ -143,12 +188,7 @@ Reply "approved" or send changes, and we'll post it, or you can post it from the
 </tbody></table></div>
 <p class="note" style="margin-top:12px">"Real conversations" means a reply that asks about pricing or terms, asks for materials, or offers a test or referral. November invites are newer and their follow-up messages are still going out, so a few more replies will come in.</p>
 
-<h3 style="margin-top:24px">Next steps</h3>
-<ol class="do">
-<li><b>Stop inviting accountants and controllers.</b>Put all volume into regional managers, directors and RVPs, and asset managers. This week's 200 invites are already mostly regionals.</li>
-<li><b>Ask for something small.</b>Most replies say they already have a vendor or an in-house team. Instead of asking whether they need an agency, offer to work a small batch of old, written-off balances on contingency, so there's nothing to lose and a result to compare.</li>
-<li><b>Follow up the open threads this week.</b>Portico, AMP and Savoy on the regional side, and the asset managers who took the deck.</li>
-</ol>
+
 </div></section>
 
 <script>{
@@ -169,6 +209,8 @@ h+=rows.map(r=>{let s='';for(let i=1;i<=30;i++)s+=`<i class="${r.o===i?'erg':(i<
 document.getElementById('grid').innerHTML=h;
 const maps=[[1,"Paid In Full, Inc.","",4.3,72],[2,"Kinum, Inc.","",4.9,148],[3,"Arizona Commercial Collections Agency","Gilbert",4.9,31],[4,"Mesa Revenue Partners","Mesa",5.0,84],[5,"RSI Enterprises","Glendale",3.7,156],[6,"Action Recovery","Phoenix",4.2,5],[7,"US Collections West","Phoenix",2.2,126],[8,"Elite Recovery Group LLC","Mesa",3.7,78],[9,"Thunderbird Collection Specialists","Scottsdale",1.5,67],[10,"EPA USA Inc","Phoenix",null,null]];
 document.getElementById('maps').innerHTML=maps.map(m=>`<tr class="${m[1].startsWith('Elite')?'me':''}"><td class="r">${m[0]}</td><td>${esc(m[1])}</td><td>${esc(m[2]||'not shown')}</td><td class="r">${m[3]===null?'none':m[3].toFixed(1)}</td><td class="r">${m[4]===null?'0':m[4]}</td></tr>`).join('');
+const tr=[["15 Oct",4,27],["23 Oct",5,27],["10 Nov",8,24],["26 Nov",8,21]];
+document.getElementById('trend').innerHTML=tr.map(t=>`<div class="tr"><span>${t[0]}</span><div class="bar"><i style="width:${(t[1]/t[2]*100).toFixed(1)}%"></i></div><span class="v">${t[1]} of ${t[2]}</span></div>`).join('');
 }</script>
 
 </body>
